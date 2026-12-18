@@ -49,8 +49,8 @@ Label editor:
 2. Run it. It installs for the current user, without administrator rights
    (by default in `%LOCALAPPDATA%\Programs\SawPlan`), and adds a desktop shortcut.
 
-The installer is not code-signed: Windows SmartScreen may show "Windows protected your PC".
-Click "More info", then "Run anyway".
+> **Windows warning when you start the installer**: the installer is not code-signed, so Windows shows
+> "Windows protected your PC" with an **unknown publisher**. To go on, click **"More info"**, then **"Run anyway"**.
 
 ### From source
 

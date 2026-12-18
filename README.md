@@ -45,8 +45,9 @@ Résultat de l'optimisation :
 2. Lancez-le. L'installation se fait pour l'utilisateur courant, sans droits administrateur
    (par défaut dans `%LOCALAPPDATA%\Programs\SawPlan`), avec un raccourci sur le bureau.
 
-L'installateur n'est pas signé : Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ».
-Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
+> **Avertissement de Windows au lancement de l'installateur** : l'installateur n'est pas signé, Windows affiche donc
+> « Windows a protégé votre ordinateur » avec un **éditeur inconnu**. Pour continuer, cliquez sur
+> **« Informations complémentaires »** puis sur **« Exécuter quand même »**.
 
 ### Depuis les sources
 
