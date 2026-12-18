@@ -1,0 +1,62 @@
+{
+  "name": "sawplan",
+  "productName": "SawPlan",
+  "version": "2.2.0",
+  "description": "Optimisation de débit de panneaux pour menuiserie",
+  "author": "Jérémy De Winter",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/jdewinter025/SawPlan#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jdewinter025/SawPlan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jdewinter025/SawPlan/issues"
+  },
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "build:html": "node scripts/build-html.cjs",
+    "start": "npm run build:html && electron .",
+    "dist": "npm run build:html && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "be.menuiserie.sawplan",
+    "productName": "SawPlan",
+    "copyright": "Copyright © 2026 Jérémy De Winter",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "LICENSE",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SawPlan",
+      "language": "1036",
+      "installerLanguages": [
+        "fr_FR"
+      ],
+      "artifactName": "SawPlan-Installation-${version}.${ext}",
+      "uninstallDisplayName": "SawPlan"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.3.1",
+    "electron-builder": "26.18.0"
+  }
+}

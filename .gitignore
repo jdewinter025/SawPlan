@@ -1,0 +1,30 @@
+# Dépendances et constructions (recréées par npm install / npm run dist)
+node_modules/
+dist/
+
+# Fichiers générés à partir de parts/ (npm run build:html)
+src/index.html
+src/app.js
+
+# Données et essais locaux : ne jamais publier de vraies listes de débit
+*.log
+aleker-journal.txt
+dossiers.json
+Sauvegarde*/
+essais*/
+
+# Systèmes et éditeurs
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets éventuels
+.env
+.env.*
+*.pfx
+*.p12
+
+# Configuration Aleker locale (reste sur le PC, non publiée)
+aleker/SAWPLAN.INI

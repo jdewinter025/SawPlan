@@ -1,0 +1,188 @@
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="7" width="36" height="26" rx="2" fill="var(--sheet)" stroke="var(--sheet-edge)" stroke-width="1.5"></rect>
+        <rect x="5" y="10" width="15" height="12" fill="var(--accent)"></rect>
+        <rect x="22" y="10" width="13" height="12" fill="var(--accent)" opacity=".6"></rect>
+        <rect x="5" y="24" width="30" height="6" fill="var(--accent)" opacity=".35"></rect>
+      </svg>
+      <div><h1>SawPlan</h1><p>Débit optimisé de panneaux · coupes guillotine</p></div>
+    </div>
+    <div class="proj">
+      <label class="eyebrow" for="proj">Chantier / projet</label>
+      <input id="proj" type="text" placeholder="ex. Cuisine Martin – meubles bas">
+    </div>
+    <div class="top-actions">
+      <button id="btnNew" type="button" title="Vider les panneaux et la liste de débit">Nouveau projet</button>
+      <button id="btnExample" type="button">Charger l'exemple</button>
+      <label class="btn" for="fileProject" title="Ouvrir un projet enregistré (.json)">Ouvrir…</label>
+      <input id="fileProject" type="file" accept=".json,application/json" hidden>
+      <button id="btnSaveJson" class="local-only" type="button">Enregistrer le projet</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid2">
+    <section class="card input" id="secPanels" aria-labelledby="hPanels">
+      <div class="sec-head">
+        <h2 id="hPanels">Panneaux bruts</h2>
+        <p class="hint">Un matériau par ligne. Mettez les chutes en premier : elles sont utilisées avant les panneaux entiers.</p>
+      </div>
+      <div class="tscroll">
+        <table class="edit" id="tblPanels">
+          <thead><tr>
+            <th>Matériau</th><th class="n">Longueur</th><th class="n">Largeur</th>
+            <th class="n" title="Laisser vide = stock illimité">Stock</th>
+            <th class="c" title="Panneau veiné : le sens du fil des pièces est respecté">Veiné</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row-actions">
+        <button id="btnAddPanel" type="button">+ Ajouter un panneau</button>
+        <span class="hint">Dimensions en mm. Stock vide ou 0 = illimité.</span>
+      </div>
+    </section>
+
+    <section class="card input" id="secParams" aria-labelledby="hParams">
+      <div class="sec-head"><h2 id="hParams">Réglages de coupe</h2></div>
+      <div class="params">
+        <div class="field">
+          <label for="pKerf">Trait de scie</label>
+          <div class="unit"><input id="pKerf" type="number" min="0" step="0.1"><span>mm</span></div>
+          <small>Épaisseur de lame perdue à chaque coupe.</small>
+        </div>
+        <div class="field">
+          <label for="pTrim">Délignage par bord</label>
+          <div class="unit"><input id="pTrim" type="number" min="0" step="1"><span>mm</span></div>
+          <small>Bande retirée sur les 4 chants du panneau brut.</small>
+        </div>
+        <div class="field">
+          <label for="pChute">Chute réutilisable dès</label>
+          <div class="unit"><input id="pChute" type="number" min="0" step="10"><span>mm</span></div>
+          <small>Les chutes plus grandes (dans les 2 sens) sont cotées sur le plan.</small>
+        </div>
+        <div class="field">
+          <label for="pLevel">Recherche</label>
+          <select id="pLevel">
+            <option value="fast">Rapide</option>
+            <option value="normal">Normale (≈ 1 s)</option>
+            <option value="deep">Approfondie (≈ 5 s)</option>
+          </select>
+          <small>Plus long = davantage de combinaisons essayées.</small>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card input" id="secPieces" aria-labelledby="hPieces">
+    <div class="sec-head">
+      <h2 id="hPieces">Liste de débit</h2>
+      <span id="piecesCount" class="pill"></span>
+      <span id="exampleTag" class="pill ex" hidden>Données d'exemple</span>
+      <div class="actions">
+        <label class="btn" for="fileImport" title="Fichier .xlsx, .xls, .ods ou .csv">Importer Excel / CSV</label>
+        <input id="fileImport" type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv,.txt" hidden>
+        <label class="chk" for="importReplace" title="Coché : toutes les listes du chantier sont effacées avant l'import. Décoché : le fichier devient une liste de plus, ou remplace la liste du même nom."><input id="importReplace" type="checkbox"> Tout remplacer</label>
+        <button id="btnTemplate" class="local-only" type="button">Modèle Excel</button>
+        <button id="btnExportList" class="local-only" type="button">Exporter la liste</button>
+      </div>
+    </div>
+    <div id="importMsg" class="msg" hidden></div>
+    <div class="tscroll">
+      <table class="edit" id="tblPieces">
+        <thead><tr>
+          <th></th><th>Désignation</th><th class="n">Longueur</th><th class="n">Largeur</th><th class="n">Qté</th>
+          <th>Matériau</th>
+          <th class="c" title="Respecter le sens du fil (la longueur suit le fil du panneau veiné)">Fil</th>
+          <th class="c" title="Nombre de chants plaqués sur les longueurs">Chants long.</th>
+          <th class="c" title="Nombre de chants plaqués sur les largeurs">Chants larg.</th>
+          <th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row-actions">
+      <button id="btnAddPiece" type="button">+ Ajouter une pièce</button>
+      <button id="btnAddList" type="button">+ Nouvelle liste</button>
+      <span class="hint">Chaque fichier importé devient une liste (A, B, C…) ; le réimporter remplace sa liste. Entrée passe à la ligne suivante ; vous pouvez coller des lignes copiées depuis Excel.</span>
+    </div>
+  </section>
+
+  <div class="run-bar no-print">
+    <button id="btnRun" class="primary big" type="button">Optimiser la découpe</button>
+    <button id="btnLabels" class="big" type="button">Étiquettes</button>
+    <div class="progress" id="progress" hidden><i></i></div>
+    <span id="stale" class="stale" hidden>Les données ont changé : relancez l'optimisation.</span>
+  </div>
+
+  <section id="results" aria-live="polite"></section>
+</main>
+
+<div id="labelEditor" class="modal" role="dialog" aria-modal="true" aria-labelledby="hLabels" hidden>
+  <div class="modal-head">
+    <h2 id="hLabels">Étiquettes</h2>
+    <span id="lblCount" class="pill"></span>
+    <div class="actions">
+      <button id="lblPrint" type="button" class="local-only">Imprimer</button>
+      <button id="lblPdf" type="button" class="primary desktop-only">Exporter en PDF</button>
+      <button id="lblClose" type="button">Fermer</button>
+    </div>
+  </div>
+  <div id="lblMsg" class="msg warn lbl-msg" hidden></div>
+  <div class="modal-body">
+    <div class="lset">
+      <fieldset>
+        <legend>Support</legend>
+        <div class="field"><label for="lFormat">Format</label><select id="lFormat"></select></div>
+        <div id="lCustom" class="params" hidden>
+          <div class="field"><label for="lcW">Largeur étiquette</label><div class="unit"><input id="lcW" type="number" min="10" step="0.1" data-c="w"><span>mm</span></div></div>
+          <div class="field"><label for="lcH">Hauteur étiquette</label><div class="unit"><input id="lcH" type="number" min="10" step="0.1" data-c="h"><span>mm</span></div></div>
+          <div class="field"><label for="lcCols">Colonnes</label><input id="lcCols" type="number" min="1" max="10" step="1" data-c="cols"></div>
+          <div class="field"><label for="lcRows">Rangées</label><input id="lcRows" type="number" min="1" max="30" step="1" data-c="rows"></div>
+          <div class="field"><label for="lcGx">Espace entre colonnes</label><div class="unit"><input id="lcGx" type="number" min="0" step="0.1" data-c="gx"><span>mm</span></div></div>
+          <div class="field"><label for="lcGy">Espace entre rangées</label><div class="unit"><input id="lcGy" type="number" min="0" step="0.1" data-c="gy"><span>mm</span></div></div>
+          <label class="chk" for="lcRoll"><input id="lcRoll" type="checkbox" data-c="roll"> Rouleau : une étiquette par page</label>
+        </div>
+        <div id="lSheetOpts" class="params">
+          <div class="field"><label for="lSkip">Commencer à la position</label><input id="lSkip" type="number" min="1" step="1"><small>Pour réutiliser une planche entamée.</small></div>
+          <div class="field"><label for="lPad">Marge intérieure</label><div class="unit"><input id="lPad" type="number" min="0" max="10" step="0.5"><span>mm</span></div></div>
+          <div class="field"><label for="lOffX">Décalage horizontal</label><div class="unit"><input id="lOffX" type="number" step="0.5"><span>mm</span></div></div>
+          <div class="field"><label for="lOffY">Décalage vertical</label><div class="unit"><input id="lOffY" type="number" step="0.5"><span>mm</span></div><small>Pour caler l'impression sur la planche.</small></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Informations</legend>
+        <p class="hint">Cochez ce qui doit apparaître, réglez la taille, et utilisez les flèches pour changer l'ordre.</p>
+        <div id="lFields" class="lfields"></div>
+        <div class="field"><label for="lFree">Texte libre</label><input id="lFree" type="text" placeholder="ex. nom de l'atelier, n° de commande"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Présentation</legend>
+        <label class="chk strong" for="lBars"><input id="lBars" type="checkbox"> Barre de couleur sur le bord qui reçoit un chant</label>
+        <div id="lBarOpts" class="bar-opts">
+          <p class="hint">L'étiquette représente la pièce, sa longueur à l'horizontale. Barre en haut ou en bas : chant sur une longueur. Barre à gauche ou à droite : chant sur une largeur.</p>
+          <div class="params">
+            <div class="field"><label for="lBarColor">Couleur</label><input id="lBarColor" type="color"></div>
+            <div class="field"><label for="lBarW">Épaisseur</label><div class="unit"><input id="lBarW" type="number" min="0.5" max="8" step="0.5"><span>mm</span></div></div>
+          </div>
+        </div>
+        <label class="chk" for="lDiagram"><input id="lDiagram" type="checkbox"> Schéma de la pièce : chants et sens du fil</label>
+        <label class="chk" for="lBorder"><input id="lBorder" type="checkbox"> Cadre autour de chaque étiquette</label>
+        <div class="field"><label for="lAlign">Alignement du texte</label><select id="lAlign"><option value="left">À gauche</option><option value="center">Centré</option></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>Pièces à étiqueter</legend>
+        <div class="field"><label for="lList">Liste</label><select id="lList"></select></div>
+        <div class="field"><label for="lMat">Matériau</label><select id="lMat"></select></div>
+        <div class="field"><label for="lOrder">Ordre</label><select id="lOrder"><option value="plan">Ordre du plan de coupe (panneau par panneau)</option><option value="list">Ordre de la liste de débit</option></select></div>
+        <div class="field"><label for="lPer">Nombre d'étiquettes</label><select id="lPer"><option value="piece">Une étiquette par pièce</option><option value="line">Une étiquette par ligne, avec la quantité</option></select></div>
+      </fieldset>
+      <button id="lReset" type="button">Rétablir les réglages d'origine</button>
+    </div>
+    <div class="lprev" id="lPrev" aria-label="Aperçu des étiquettes"></div>
+  </div>
+</div>
+<div id="labelPrint" aria-hidden="true"></div>
