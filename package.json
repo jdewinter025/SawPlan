@@ -1,7 +1,7 @@
 {
   "name": "sawplan",
   "productName": "SawPlan",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Optimisation de débit de panneaux pour menuiserie",
   "author": "Jérémy De Winter",
   "license": "GPL-3.0-or-later",

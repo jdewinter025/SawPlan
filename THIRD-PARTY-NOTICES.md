@@ -12,7 +12,7 @@ each under its own licence, compatible with the GPL-3.0.
 
 | Composant / Component | Fichiers / Files | Licence | Texte / Text |
 |---|---|---|---|
-| SheetJS Community Edition 0.18.5 (lecture des fichiers Excel / Excel reader) — © SheetJS LLC | `src/xlsx.full.min.js` | Apache-2.0 | [src/LICENSE-SheetJS.txt](src/LICENSE-SheetJS.txt) |
+| SheetJS Community Edition 0.20.3 (lecture et écriture des fichiers Excel / Excel reader and writer) — © SheetJS LLC | `src/xlsx.full.min.js` | Apache-2.0 | [src/LICENSE-SheetJS.txt](src/LICENSE-SheetJS.txt) |
 | Archivo — © The Archivo Project Authors | `src/fonts/Archivo-*.woff2` | SIL Open Font License 1.1 | [src/fonts/OFL-Archivo.txt](src/fonts/OFL-Archivo.txt) |
 | IBM Plex Sans, IBM Plex Mono — © IBM Corp., Reserved Font Name "Plex" | `src/fonts/IBMPlex*.woff2` | SIL Open Font License 1.1 | [src/fonts/OFL-IBMPlex.txt](src/fonts/OFL-IBMPlex.txt) |
 
